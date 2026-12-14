@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Player</title>
+
+<style>
+    body {
+        background: #181818;
+        color: white;
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 80px auto;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+        font-weight: normal;
+    }
+
+    .player {
+        background: #282828;
+        padding: 25px;
+        border-radius: 10px;
+    }
+
+    audio {
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    .track {
+        padding: 12px;
+        border-bottom: 1px solid #444;
+        cursor: pointer;
+    }
+
+    .track:hover {
+        background: #383838;
+    }
+
+    .track.active {
+        color: #50d890;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>My Audio Collection</h1>
+
+<div class="player">
+
+    <h3 id="trackTitle">Select a track</h3>
+
+    <audio id="audioPlayer" controls>
+        Your browser does not support audio.
+    </audio>
+
+    <div id="playlist"></div>
+
+</div>
+
+<script>
+
+const tracks = [
+    { name: "Track One", file: "audio/07.m4a" },
+    { name: "Track Two", file: "audio/SongWithMetalDrums.m4a" },
+    { name: "Track Three", file: "audio/Marketplace-V2.m4a" }
+];
+
+const player = document.getElementById("audioPlayer");
+const playlist = document.getElementById("playlist");
+const title = document.getElementById("trackTitle");
+
+tracks.forEach((track, index) => {
+
+    const item = document.createElement("div");
+    item.className = "track";
+    item.textContent = track.name;
+
+    item.onclick = () => {
+        player.src = track.file;
+        title.textContent = track.name;
+        player.play();
+
+        document.querySelectorAll(".track")
+            .forEach(t => t.classList.remove("active"));
+
+        item.classList.add("active");
+    };
+
+    playlist.appendChild(item);
+
+});
+
+</script>
+
+</body>
+</html>
